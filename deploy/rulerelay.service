@@ -1,0 +1,23 @@
+[Unit]
+Description=RuleRelay receiver and local web console
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=rulerelay
+StateDirectoryMode=0700
+ExecStart=/opt/rulerelay/rulerelay-receiver -data /var/lib/rulerelay
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,194 @@
+.lineSummary,
+.lineName,
+.lineActions,
+.lineStats,
+.lineCheck,
+.lineCheck > div,
+.lineMobileInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lineSummary,
+.lineName,
+.lineCheck,
+.lineMobileInfo {
+  flex-wrap: wrap;
+}
+.lineSymbol {
+  display: grid;
+  place-items: center;
+  background: #eaf1ff;
+  color: #2256db;
+  border-radius: 13px;
+  width: 48px;
+  height: 48px;
+  font-size: 23px;
+}
+.lineSelected {
+  flex: 1;
+  min-width: 140px;
+}
+.lineName {
+  gap: 8px;
+  margin-top: 2px;
+}
+.lineSelected h2 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.lineExit p {
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+.lineExit > p + div:not(.lineCheck) {
+  margin-top: 12px;
+}
+.lineCheck {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e9edf5;
+  gap: 16px 32px;
+}
+.lineCheck > div:first-child {
+  flex: 1;
+  min-width: min(310px, 100%);
+}
+.lineCheck .muted {
+  flex-shrink: 0;
+}
+.lineCheck .break {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+.lineSuccess {
+  font-variant-numeric: tabular-nums;
+  color: #087c64;
+}
+.lineList {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.lineList h2 small {
+  font-weight: 400;
+}
+.lineStats {
+  color: #66758d;
+  margin: 12px 0;
+  gap: 18px;
+  font-size: 13px;
+}
+.lineActions {
+  gap: 6px;
+}
+.lineActions button {
+  min-width: 52px;
+}
+.lineActions button:last-child {
+  min-width: 26px;
+}
+.subscription,
+.subInterval {
+  display: grid;
+  gap: 12px;
+}
+.subInterval {
+  gap: 6px;
+}
+.subHead,
+.subMeta,
+.subRemove {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.subCopy {
+  flex: 1 1 345px;
+}
+.subCopy h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.subCopy h2 svg {
+  color: #2256db;
+}
+.subMeta,
+.subCopy p {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: #66758d;
+  gap: 5px 20px;
+}
+.subRemove {
+  border-top: 1px solid #e9edf5;
+  padding-top: 12px;
+  gap: 6px;
+}
+.subRemove small {
+  flex: 1 1 180px;
+}
+.lineList .selectedLine td {
+  background: #f4f8ff;
+}
+.lineFoot {
+  display: block;
+  line-height: 1.8;
+  margin-top: 16px;
+}
+.lineCompact {
+  display: none;
+}
+.lineErrors {
+  overflow: auto;
+  max-height: 145px;
+}
+@container (width < 790px) {
+  .lineDesktop {
+    display: none;
+  }
+  .lineCompact {
+    display: block;
+  }
+  .lineCompact article {
+    border-top: 1px solid #e9edf5;
+    padding: 14px 0 8px;
+  }
+  .lineMobileInfo {
+    font-size: 13px;
+    color: #66758d;
+    justify-content: space-between;
+    margin: 10px 0 2px;
+  }
+}
+@container (width < 630px) {
+  .lineList .bar h2 {
+    width: 100%;
+  }
+  .lineList .bar .space {
+    display: none;
+  }
+  .lineList .bar .search {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  .lineCheck {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lineSummary .lineSymbol {
+    display: none;
+  }
+  .lineCheck > div:first-child {
+    min-width: 100%;
+  }
+  .lineSelected h2 {
+    font-size: 18px;
+  }
+  .lineSelected {
+    min-width: 115px;
+  }
+}

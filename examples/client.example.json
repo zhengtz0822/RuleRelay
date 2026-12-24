@@ -1,0 +1,13 @@
+{
+  "listen": "127.0.0.1:8780",
+  "relay": {
+    "address": "127.0.0.1:9443",
+    "tokenEnv": "RULE_RELAY_TOKEN",
+    "caFile": "relay-cert.pem"
+  },
+  "rules": [
+    { "host": "blocked.test", "port": 0, "action": "block" },
+    { "host": "lab.test", "port": 80, "action": "relay" }
+  ],
+  "defaultAction": "direct"
+}

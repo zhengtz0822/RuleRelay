@@ -1,0 +1,83 @@
+.routeForm > div:not(.ant-alert) {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.routeForm .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+.routeForm small {
+  line-height: 1.7;
+}
+.routeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+  gap: 16px;
+}
+.groupCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.routeTop,
+.routeBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.routeTop {
+  justify-content: space-between;
+}
+.routeTop h2 svg {
+  color: #2256db;
+  margin-right: 4px;
+}
+.groupCard .routeTop:last-child {
+  border-top: 1px solid #e9edf5;
+  padding-top: 12px;
+  margin-top: auto;
+}
+.routeBadges .ant-tag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.groupExit {
+  display: grid;
+  background: #f5f8ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  gap: 8px;
+}
+.groupExit strong {
+  font-size: 17px;
+}
+.routeDisplay {
+  display: grid;
+  gap: 4px;
+  min-width: 140px;
+  max-width: 265px;
+}
+.liveCount {
+  display: inline-block;
+  color: #087c64;
+  background: #e3f7f1;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+.lineStats {
+  flex-wrap: wrap;
+}
+.subCopy {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .routeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lineStats {
+    gap: 9px;
+  }
+}

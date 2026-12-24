@@ -1,0 +1,13 @@
+{
+  "listen": "127.0.0.1:9443",
+  "tlsCertFile": "relay-cert.pem",
+  "tlsKeyFile": "relay-key.pem",
+  "clients": [
+    {
+      "tokenEnv": "RULE_RELAY_TOKEN",
+      "targets": {
+        "lab.test:80": "127.0.0.1:8080"
+      }
+    }
+  ]
+}

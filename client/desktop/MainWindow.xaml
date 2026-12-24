@@ -1,0 +1,360 @@
+<Window x:Class="RuleRelay.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RuleRelay · 客户端" Width="940" Height="850" MinWidth="850" MinHeight="650"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Background="#101720" Foreground="#E8F0F4"
+        Closing="WindowClosing">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryText" Color="#E8F0F4" />
+        <SolidColorBrush x:Key="SecondaryText" Color="#A5B5C4" />
+        <SolidColorBrush x:Key="Surface" Color="#17222E" />
+        <SolidColorBrush x:Key="Field" Color="#101A24" />
+        <SolidColorBrush x:Key="Line" Color="#2C3B4A" />
+        <SolidColorBrush x:Key="Accent" Color="#74E4BC" />
+        <SolidColorBrush x:Key="ButtonFill" Color="#223244" />
+        <SolidColorBrush x:Key="Danger" Color="#FFADAD" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+        </Style>
+        <Style x:Key="Secondary" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource Secondary}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Surface}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+
+        <Style x:Key="Input" TargetType="Control">
+            <Setter Property="Background" Value="{StaticResource Field}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource Input}">
+            <Setter Property="CaretBrush" Value="{StaticResource PrimaryText}" />
+            <Setter Property="SelectionBrush" Value="#28795F" />
+        </Style>
+        <Style TargetType="PasswordBox" BasedOn="{StaticResource Input}">
+            <Setter Property="CaretBrush" Value="{StaticResource PrimaryText}" />
+            <Setter Property="SelectionBrush" Value="#28795F" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="Background" Value="{StaticResource ButtonFill}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="13,5" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" CornerRadius="7" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="#CFFFEF" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Frame" Property="Opacity" Value="0.65" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Frame" Property="Opacity" Value="0.43" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="#083228" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="18,6" />
+            <Setter Property="MinHeight" Value="38" />
+        </Style>
+        <Style x:Key="Nav" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="NavFrame" CornerRadius="8" BorderBrush="Transparent" BorderThickness="1"
+                                Background="Transparent" Padding="12,11">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavFrame" Property="Background" Value="#1E2C39" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="NavFrame" Property="Background" Value="#1A3839" />
+                                <Setter TargetName="NavFrame" Property="BorderBrush" Value="#356461" />
+                                <Setter Property="Foreground" Value="{StaticResource Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="NavFrame" Property="BorderBrush" Value="{StaticResource Accent}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource Input}">
+            <Setter Property="MaxDropDownHeight" Value="228" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" />
+                            <ToggleButton Focusable="False" ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton"><Border Background="Transparent" /></ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="False"
+                                              VerticalAlignment="Center" Margin="10,0,31,0" />
+                            <Path Data="M 0 0 L 4 4 L 8 0" Stroke="{StaticResource SecondaryText}" StrokeThickness="1.5"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False" />
+                            <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}">
+                                <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                        CornerRadius="4" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter /></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBorder" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter /></Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#25424B" /></Trigger>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#224B47" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource Field}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" />
+            <Setter Property="CanUserSortColumns" Value="False" />
+            <Setter Property="CanUserReorderColumns" Value="False" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Line}" />
+            <Setter Property="RowBackground" Value="{StaticResource Field}" />
+            <Setter Property="AlternatingRowBackground" Value="#13202A" />
+            <Setter Property="RowHeight" Value="35" />
+            <Setter Property="MinHeight" Value="76" />
+            <Setter Property="MaxHeight" Value="176" />
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#203040" />
+            <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="9,7" />
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}" Padding="8,0">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#254251" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="GridEditor" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Height" Value="29" />
+            <Setter Property="Padding" Value="3,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="65" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <Border Background="#131C26" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+            <DockPanel Margin="22,0">
+                <Button DockPanel.Dock="Right" Content="数据文件夹" Click="OpenDataDirectory" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="34" Height="34" Background="#254A46" CornerRadius="8" Margin="0,0,10,0">
+                        <Path Width="18" Height="16" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                              StrokeLineJoin="Round" Data="M1,5 L15,5 M11,1 L15,5 11,9 M15,12 L1,12 M5,8 L1,12 5,16" />
+                    </Border>
+                    <TextBlock Text="RuleRelay" FontWeight="SemiBold" FontSize="21" VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid Margin="24,21,20,0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,4,16" LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <Border CornerRadius="12" Background="#202F3C" Padding="9,5" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal"><Ellipse x:Name="ModeDot" Width="7" Height="7" Fill="#607285" Margin="0,0,6,0" />
+                                <TextBlock x:Name="ModeStatus" Text="未运行" FontSize="13" /></StackPanel>
+                        </Border>
+                        <Button x:Name="StartButton" Content="启动客户端" Style="{StaticResource PrimaryButton}" Click="StartMode" />
+                        <Button x:Name="StopButton" Content="停止" Click="StopMode" Height="38" MinWidth="64" Margin="8,0,0,0" IsEnabled="False" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock x:Name="ModeTitle" Text="客户端" FontSize="27" FontWeight="SemiBold" />
+                        <TextBlock x:Name="ModeHint" Text="首次登录后点击启动，后续可直接启动。" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,5,12">
+                        <StackPanel x:Name="ClientPanel">
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="接收端或中转入口" Style="{StaticResource FieldLabel}" />
+                                    <TextBox x:Name="Endpoint" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="接收端地址" ToolTip="主机:端口" />
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel><TextBlock Text="账号" Style="{StaticResource FieldLabel}" /><TextBox x:Name="Account" MaxLength="64" AutomationProperties.Name="账号"/></StackPanel>
+                                        <StackPanel Grid.Column="2"><TextBlock Text="密码" Style="{StaticResource FieldLabel}" /><PasswordBox x:Name="LoginPassword" MaxLength="72" AutomationProperties.Name="密码"/></StackPanel>
+                                        <Button Grid.Column="3" VerticalAlignment="Bottom" x:Name="LoginButton" Content="登录" Style="{StaticResource PrimaryButton}" Click="SignIn" Margin="12,0,0,0"/>
+                                    </Grid>
+                                    <CheckBox Margin="0,14,0,4" Foreground="{StaticResource PrimaryText}" Content="自动同步接收端发布的分流规则" IsChecked="{Binding SyncRules}" x:Name="AutoSync" />
+                                    <Expander Header="使用邀请链接或文件" Foreground="{StaticResource PrimaryText}" Margin="0,10,0,0">
+                                    <DockPanel Margin="0,9,0,0">
+                                        <Button x:Name="ImportInviteButton" DockPanel.Dock="Right" Content="导入文件" Click="ImportInvitation" Margin="8,0,0,0" />
+                                        <Button x:Name="PasteInviteLinkButton" DockPanel.Dock="Right" Content="粘贴导入" Click="PasteInvitationLink" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" />
+                                        <Button x:Name="ImportInviteLinkButton" DockPanel.Dock="Right" Content="导入链接" Click="ImportInvitationLink" Margin="8,0,0,0" />
+                                        <TextBox x:Name="InviteLinkInput" MaxLength="65536" AutomationProperties.Name="邀请链接" ToolTip="粘贴接收端发来的 rulerelay:// 邀请链接" />
+                                    </DockPanel>
+                                    </Expander>
+                                    <TextBlock x:Name="ClientCredentialStatus" Style="{StaticResource Secondary}" FontSize="13" Margin="0,8,0,0" />
+                                    <TextBlock Text="匹配规则的连接走接收端，其余使用本机出口。首次启动时 Windows 可能请求授权。"
+                                               Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                                    <Expander x:Name="ClientDetails" Header="连接选项" Foreground="{StaticResource PrimaryText}" Margin="0,13,0,0">
+                                    <Grid Margin="0,9,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                        <StackPanel Grid.Column="2">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding UseTun}" Value="True"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="本机代理地址" Style="{StaticResource FieldLabel}" />
+                                            <DockPanel><Button DockPanel.Dock="Right" Content="复制" Margin="7,0,0,0" Click="CopyProxyAddress" />
+                                                <TextBox Text="{Binding Listen, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="本机代理地址" /></DockPanel>
+                                        </StackPanel>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <CheckBox Content="自动分流（TUN）" IsChecked="{Binding UseTun}" Foreground="{StaticResource PrimaryText}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                                            <TextBlock Text="手动设置令牌（选填）" Style="{StaticResource FieldLabel}" />
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Content="应用" Click="ApplyClientToken" Margin="7,0,0,0" />
+                                                <PasswordBox x:Name="ClientToken" MaxLength="64" AutomationProperties.Name="客户端连接令牌" ToolTip="邀请导入会自动应用令牌。手动修改后点击应用。" />
+                                            </DockPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,12,0,0">
+                                            <TextBlock Text="接收端公开证书（自签时填写）" Style="{StaticResource FieldLabel}" />
+                                            <DockPanel><Button DockPanel.Dock="Right" Content="选择" Click="ChooseClientCertificate" Margin="7,0,0,0" />
+                                                <TextBox x:Name="ClientCertificate" Text="{Binding Certificate, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="接收端公开证书" /></DockPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                                            <TextBlock Text="昵称（选填）" Style="{StaticResource FieldLabel}" />
+                                            <TextBox Text="{Binding Nickname, UpdateSourceTrigger=PropertyChanged}" MaxLength="32" AutomationProperties.Name="昵称（选填）" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,12,0,0" VerticalAlignment="Bottom">
+                                            <CheckBox Content="向接收端分享系统版本" IsChecked="{Binding ShareSystem}" Foreground="{StaticResource PrimaryText}" AutomationProperties.Name="向接收端分享系统版本" />
+                                            <TextBlock Text="接收端可看到你填写的昵称和连接的来源 IP。" Style="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,5,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                    </Expander>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <Expander x:Name="BuiltInRulesExpander" Header="内置分流规则" Foreground="{StaticResource PrimaryText}">
+                                <StackPanel>
+                                    <TextBlock Text="规则按顺序匹配，未匹配的流量直接使用本机网络。" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,9,0,9" />
+                                    <DataGrid x:Name="RuleGrid" IsReadOnly="True" MaxHeight="260" AutomationProperties.Name="分流规则">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="目标域名或 IP" Width="*" Binding="{Binding Host}" />
+                                            <DataGridTextColumn Header="目标端口" Width="116" Binding="{Binding DisplayPort}" />
+                                            <DataGridTextColumn Header="动作" Width="120" Binding="{Binding DisplayAction}" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </StackPanel>
+                                </Expander>
+                            </Border>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,9">
+                                    <Button DockPanel.Dock="Right" Content="保存设置" Click="SaveSettings" />
+                                    <TextBlock Text="运行日志" Style="{StaticResource Heading}" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <TextBox x:Name="LogBox" AutomationProperties.Name="运行日志" Height="111" VerticalContentAlignment="Top"
+                                         FontFamily="Cascadia Mono, Consolas, Microsoft YaHei UI" FontSize="13" Padding="9,7"
+                                         IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

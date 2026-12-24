@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "antd": {
+      "commit": "dfaf1f7687544e16ddab33a5cc663bdd682a26fa",
+      "computedHash": "5a3feb6a3530550e759edacf9e89dfc1f05a3b39c5125afeae5dad829dad66b6",
+      "skillPath": "skills/antd/SKILL.md",
+      "source": "ant-design/ant-design-cli",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

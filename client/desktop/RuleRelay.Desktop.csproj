@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RuleRelay.Desktop</AssemblyName>
+    <StartupObject>RuleRelay.Desktop.Program</StartupObject>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <CoreArtifact>$(MSBuildProjectDirectory)\obj\core\rule-relay.exe</CoreArtifact>
+    <TunArtifacts>$(MSBuildProjectDirectory)\obj\tun</TunArtifacts>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\internal\defaults\BuiltInRules.json" Link="BuiltInRules.json" LogicalName="RuleRelay.Desktop.BuiltInRules.json" />
+    <Content Include="RuleRelay-Diagnostics.cmd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <RelaySource Include="..\core\*.go;..\..\internal\wire\*.go" Exclude="..\core\*_test.go;..\..\internal\wire\*_test.go" />
+    <RelaySource Include="..\..\go.mod;..\..\go.sum" />
+    <Content Include="$(CoreArtifact)" Link="rule-relay.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <TunFile Include="$(TunArtifacts)\mihomo.exe;$(TunArtifacts)\wintun.dll;$(TunArtifacts)\Mihomo-LICENSE.txt;$(TunArtifacts)\Wintun-LICENSE.txt;$(TunArtifacts)\Mihomo-v1.19.34-source.tar.gz" />
+    <Content Include="@(TunFile)" Link="network-core\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="NetworkCore.NOTICE.md" Link="network-core\NOTICE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckTunCore" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('%(TunFile.Identity)')" Text="Missing %(TunFile.Filename)%(TunFile.Extension). Prepare the network core using client/desktop/PrepareTunCore.ps1 before building." />
+  </Target>
+  <Target Name="BuildRelayCore" BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true'" Inputs="@(RelaySource);$(MSBuildProjectFullPath)" Outputs="$(CoreArtifact)">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\obj\core" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)\..\core" EnvironmentVariables="GOOS=windows;GOARCH=amd64;CGO_ENABLED=0"
+          Command="go build -p 1 -trimpath -ldflags &quot;-s -w&quot; -o &quot;$(CoreArtifact)&quot; ." />
+  </Target>
+</Project>
